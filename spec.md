@@ -49,3 +49,50 @@ One call per receipt: about 700 to 1,000 tokens in (the image is most of it) and
 
 ## Out of scope
 From the intent: fixing misread numbers, multi-receipt photos, PDFs, categories, a front end. The design also rules out a JSON-schema `response_format`, because the lab compares raw replies and behavior 2 has to hold anyway.
+
+---
+
+## Week 6: image set
+Intent: [`intent/image-set.md`](intent/image-set.md). Code in `week06/`. Drafted by Claude Code; not yet approved.
+
+### generator
+- **What it does:** for each prompt in `prompts.json` it makes one image with the Image API at the prompt's seed, saves it, and writes `images/manifest.json` with prompt, requirements, expected text, seed, model, aspect ratio, file, media type, cost from the reply, and seconds.
+- **Language:** Python 3.11+. **Why:** same as Weeks 4 and 5 and the team repository, and the SDK is a Python package. Java would mean writing the HTTP request by hand.
+- **Model:** `black-forest-labs/flux.2-klein-4b` (default), with `google/gemini-3.1-flash-lite-image` as the one comparison model (`--model`). **Why:** FLUX is the class model and costs about $0.014 an image. Gemini is priced per image token (about $0.034) and accepts a seed, so the same prompt and seed can be compared across two models.
+- **Interfaces:** `python3 generate.py prompts.json --out DIR [--model SLUG] [--only NAME]`. Needs `OPENROUTER_API_KEY`; without it, it stops with one line naming the variable and makes no call.
+- **Dependencies:** the `openrouter` SDK. **Reason:** it is the official client for `client.images.generate` and `client.chat.send`, so we do not hand-build two HTTPS requests and the base64 handling.
+
+### critic-checker
+- **What it does:** sends each image and a yes/no checklist made from the prompt's requirements to a vision model, parses the JSON, then compares the checklist with the requirements in code. A second call asks only for the text printed in the banner, and the code compares it with `expected_text`.
+- **Language:** Python 3.11+, same package as the generator. **Why:** the checker is pure functions, easy to test without a key.
+- **Model:** `minimax/minimax-m3` (default), checked by `xiaomi/mimo-v2.6-flash` through `--compare`. **Why:** minimax is the class vision model. A critic can be wrong (the October 19 "Integratlon" case), and only a second, different model or a person looking can catch a critic that says "met" when it is not. mimo is about a quarter of the price, so it is the cheap second opinion.
+- **Interfaces:** `python3 critique.py MANIFEST [--model SLUG] [--out FILE]` and `python3 critique.py --compare A.json B.json` (no key needed). `check(requirements, critique) -> Check(ok, unmet, missing, extra)`.
+- **Dependencies:** `openrouter` (above). Development: `pytest` and `ruff`, already in `requirements-dev.txt`.
+
+### Behavior (Week 6)
+1. The generator makes one call per prompt and records the cost from the reply's `usage.cost`, not an estimate.
+2. The same prompt and seed is run twice for one image, and CHECKS.md records whether the pictures match and whether the files are byte-identical. The two answers can differ.
+3. The critic is sent the requirements as a numbered checklist and must answer each with `true` or `false` and a short reason.
+4. A critique that is not JSON is a failed critique (`ok = false`, the first 200 characters kept), never a crash.
+5. JSON inside prose or a code fence is accepted: the parser takes the first object that has a `checks` list.
+6. A requirement the critic did not answer is a problem, named in `missing`.
+7. An answer for a requirement that was not asked (an invented requirement) is a problem, named in `extra`.
+8. A requirement answered `false` is `unmet`. An answer that is not the boolean `true` (for example `"yes"`) is not met.
+9. The banner text is read by a separate, narrow call and compared with `expected_text` in code, ignoring nothing but surrounding whitespace. "AI Integration" against "AI Integratlon" is a mismatch.
+10. A reply cut off at `finish_reason: length` is a failed critique.
+11. `--compare` lists every image where two critique files disagree on a requirement or on the text read.
+12. A model call that raises is recorded as a failed critique for that image and does not stop the others; its cost is still added.
+13. The cost of every critique is recorded from `usage.cost`.
+14. No test calls a model. Tests that need a key are marked and skipped when `OPENROUTER_API_KEY` is unset.
+
+### Failure handling
+- No key: the programs stop with one line and exit 1. Nothing is billed.
+- HTTP error, timeout, or a model that rejects `seed`: recorded for that image. If the comparison model refuses a seed, the finding is that reproducibility is not on offer.
+- Not JSON: behavior 4.
+
+### Cost estimate (new billing)
+Seed repeat one FLUX image $0.014; one Gemini comparison image about $0.034 and its critique about $0.002; one open-ended critique about $0.004; the second critic on any new image about $0.001. The five existing images and their two critiques ($0.080) were paid in Team Project 1 and are copied, not rerun. Total new billing about $0.06. Generating all five fresh instead adds $0.070 and the two critiques, about $0.14 in all.
+
+### Out of scope
+Regenerating failed images, style scoring, a web front end.
+
