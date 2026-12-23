@@ -10,8 +10,14 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-
-from critique import check, critique_one, critique_set, disagreements, extract_json, text_matches
+from critique import (
+    check,
+    critique_one,
+    critique_set,
+    disagreements,
+    extract_json,
+    text_matches,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 REQS = ["There is exactly one creature in the image", "The background is plain white",

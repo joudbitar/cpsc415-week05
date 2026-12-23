@@ -1,0 +1,22 @@
+[
+  {
+    "name": "emberpup",
+    "prompt": "An original cute creature-collector monster in colorful anime game art style: a small fire puppy with a flame-tipped tail and glowing ember spots on its fur. Exactly one creature, centered, full body, on a plain white background. A banner across the top shows the name \"EMBERPUP\" in large, clear capital letters. No other text anywhere in the image.",
+    "seed": 6201,
+    "requirements": [
+      "There is exactly one creature in the image",
+      "The background is plain white",
+      "The name is shown in a banner at the top",
+      "There is no text other than the name",
+      "The creature's tail ends in a flame",
+      "The creature has glowing ember spots"
+    ],
+    "expected_text": "EMBERPUP",
+    "model": "black-forest-labs/flux.2-klein-4b",
+    "aspect_ratio": "1:1",
+    "file": "emberpup.jpg",
+    "media_type": "image/jpeg",
+    "cost": 0.014,
+    "seconds": 4.8
+  }
+]

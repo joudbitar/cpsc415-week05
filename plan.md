@@ -51,7 +51,7 @@ Drafted by Claude Code. Spec section: "Week 6: image set".
 | `week06/prompts.json` | five creature prompts, seeds 6201 to 6205, requirements, expected text (copied from Team Project 1) |
 | `week06/generate.py` | generator (behaviors 1, 2) |
 | `week06/critique.py` | critic-checker and `--compare` (behaviors 3 to 13) |
-| `week06/tests/test_checker.py` | no-key tests: all met, one unmet, one missing, one invented, not JSON, JSON in prose, `"yes"` instead of `true`, text mismatch, length cut-off, two critics disagreeing |
+| `week06/tests/test_critique.py` | no-key tests: all met, one unmet, one missing, one invented, not JSON, JSON in prose, `"yes"` instead of `true`, text mismatch, length cut-off, two critics disagreeing |
 | `week06/tests/test_generate.py` | no-key tests with a fake client: manifest fields, cost from the reply, no key means no call |
 | `week06/images/`, `week06/images-nb/` | five FLUX images with `manifest.json` (copied, with provenance), one Gemini image |
 | `week06/critique.json`, `critique-mimo.json` | the two critics (copied), plus critique of the Gemini image |
@@ -60,7 +60,7 @@ Drafted by Claude Code. Spec section: "Week 6: image set".
 
 ### Order of work
 1. Working rules in `CLAUDE.md`. Confirm `pip install openrouter` is refused until the spec names it, then install it in the existing `.venv` (the approved spec names it).
-2. Checker: write `test_checker.py`, run it red, write the checker in `critique.py`, run it green.
+2. Checker: write `test_critique.py`, run it red, write the checker in `critique.py`, run it green.
 3. Generator: write `test_generate.py` red, then `generate.py` green.
 4. Copy the five images, manifest, and two critiques from `~/school/cpsc415-tp1-creatures/images/joud/`. Run `critique.py --compare` (no key).
 5. Billed eval (below), one run each.

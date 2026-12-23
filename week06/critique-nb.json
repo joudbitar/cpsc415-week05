@@ -1,0 +1,64 @@
+[
+  {
+    "name": "zapplume",
+    "model": "minimax/minimax-m3",
+    "critique": {
+      "checks": [
+        {
+          "requirement": "There is exactly one creature in the image",
+          "met": true,
+          "evidence": "Only one fluffy bird creature is visible in the center of the image."
+        },
+        {
+          "requirement": "The background is plain white",
+          "met": true,
+          "evidence": "The background behind the creature is a clean, plain white."
+        },
+        {
+          "requirement": "The name is shown in a banner at the top",
+          "met": true,
+          "evidence": "The name 'ZAPPLUME' is displayed prominently in a stylized banner across the top."
+        },
+        {
+          "requirement": "There is no text other than the name",
+          "met": true,
+          "evidence": "The only visible text in the image is 'ZAPPLUME' at the top."
+        },
+        {
+          "requirement": "The creature has feathers that look like storm clouds",
+          "met": true,
+          "evidence": "The creature's body is composed of fluffy, puffy dark blue/grey feathers resembling storm clouds."
+        },
+        {
+          "requirement": "The creature has a lightning-bolt crest",
+          "met": true,
+          "evidence": "A bright yellow lightning bolt is prominently displayed as a crest on the creature's head."
+        }
+      ]
+    },
+    "raw": "{\"checks\": [{\"requirement\": \"There is exactly one creature in the image\", \"met\": true, \"evidence\": \"Only one fluffy bird creature is visible in the center of the image.\"}, {\"requirement\": \"The background is plain white\", \"met\": true, \"evidence\": \"The background behind the creature is a clean, plain white.\"}, {\"requirement\": \"The name is shown in a banner at the top\", \"met\": true, \"evidence\": \"The name 'ZAPPLUME' is displayed prominently in a stylized banner across the top.\"}, {\"requirement\": \"There is no text other than the name\", \"met\": true, \"evidence\": \"The only visible text in the image is 'ZAPPLUME' at the top.\"}, {\"requirement\": \"The creature has feathers that look like storm clouds\", \"met\": true, \"evidence\": \"The creature's body is composed of fluffy, puffy dark blue/grey feathers resembling storm clouds.\"}, {\"requirement\": \"The creature has a lightning-bolt crest\", \"met\": true, \"evidence\": \"A bright yellow lightning bolt is prominently displayed as a crest on the creature's head.\"}]}",
+    "usage": {
+      "in": 1753,
+      "out": 428,
+      "cost": 0.00081407,
+      "finish": "stop"
+    },
+    "check": {
+      "ok": true,
+      "problems": [],
+      "unmet": [],
+      "missing": [],
+      "extra": []
+    },
+    "text_read": "ZAPPLUME",
+    "text_matches": true,
+    "usage_text": {
+      "in": 1570,
+      "out": 49,
+      "cost": 0.00040814,
+      "finish": "stop"
+    },
+    "passes": true,
+    "problems": []
+  }
+]

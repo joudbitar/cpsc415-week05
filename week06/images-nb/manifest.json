@@ -1,0 +1,22 @@
+[
+  {
+    "name": "zapplume",
+    "prompt": "An original cute creature-collector monster in colorful anime game art style: a fluffy storm bird with storm-cloud feathers and a lightning-bolt crest. Exactly one creature, centered, full body, on a plain white background. A banner across the top shows the name \"ZAPPLUME\" in large, clear capital letters. No other text anywhere in the image.",
+    "seed": 6205,
+    "requirements": [
+      "There is exactly one creature in the image",
+      "The background is plain white",
+      "The name is shown in a banner at the top",
+      "There is no text other than the name",
+      "The creature has feathers that look like storm clouds",
+      "The creature has a lightning-bolt crest"
+    ],
+    "expected_text": "ZAPPLUME",
+    "model": "google/gemini-3.1-flash-lite-image",
+    "aspect_ratio": "1:1",
+    "file": "zapplume.jpg",
+    "media_type": "image/jpeg",
+    "cost": 0.03412875,
+    "seconds": 3.7
+  }
+]
