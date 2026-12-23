@@ -53,7 +53,7 @@ From the intent: fixing misread numbers, multi-receipt photos, PDFs, categories,
 ---
 
 ## Week 6: image set
-Intent: [`intent/image-set.md`](intent/image-set.md). Code in `week06/`. Drafted by Claude Code; not yet approved.
+Intent: [`intent/image-set.md`](intent/image-set.md). Code in `week06/`. Drafted by Claude Code, approved by Joud Bitar, 2026-12-23.
 
 ### generator
 - **What it does:** for each prompt in `prompts.json` it makes one image with the Image API at the prompt's seed, saves it, and writes `images/manifest.json` with prompt, requirements, expected text, seed, model, aspect ratio, file, media type, cost from the reply, and seconds.

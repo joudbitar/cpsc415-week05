@@ -43,7 +43,7 @@ None. The steps depend on each other in order.
 ---
 
 ## Week 6: image set
-Drafted by Claude Code; not yet approved. Spec section: "Week 6: image set".
+Drafted by Claude Code. Spec section: "Week 6: image set".
 
 ### Files to create or change
 | File | Purpose |
@@ -84,5 +84,5 @@ Drafted by Claude Code; not yet approved. Spec section: "Week 6: image set".
 ### Subagents and parallel work
 None.
 
-**Approved by:** ____ (pending Joud)
+**Approved by:** Joud Bitar, 2026-12-23
 

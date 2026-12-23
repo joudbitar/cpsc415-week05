@@ -1,6 +1,6 @@
 # Intent: image set with a checked critique
 
-<!-- Drafted by Claude Code (Week 6, late submission) from the lab sheet and my Team Project 1 work. Not yet approved. -->
+<!-- Drafted by Claude Code (Week 6, late submission) from the lab sheet and my Team Project 1 work. -->
 
 ## Goal
 Five creature images from one prompt family, made with an image model at fixed seeds, each looked at by a vision model that answers a yes/no checklist. Plain code decides whether the critique can be trusted and whether the image passes. The critique is a claim, never the verdict.
@@ -15,7 +15,7 @@ Me and my team in Team Project 1 (the creature-collector page). Today the only c
 - Vision models: `minimax/minimax-m3`, checked against `xiaomi/mimo-v2.6-flash`.
 - One generation per prompt, one critique per image, fixed seeds. No model call inside a loop in a test.
 - The five images and their first critiques already exist from my Team Project 1 set (seeds 6201 to 6205, EMBERPUP, TIDEFIN, SPROUTLE, PEBBLOK, ZAPPLUME). I reuse them and say where they came from. Paying for them twice would add nothing.
-- Due Wednesday, December 23, 2026, 12:00 PM (late; the original date was November 2).
+- Late: the original date was November 2, and the Moodle cutoff of December 23, 12:00 PM passed before the code was written.
 
 ## Not in scope
 - Fixing or regenerating an image that fails.
@@ -31,4 +31,4 @@ Me and my team in Team Project 1 (the creature-collector page). Today the only c
 ## Open questions
 - Reuse the five existing images (about $0.06 of new billing), or generate fresh ones (about $0.14)? This draft assumes reuse.
 
-**Approved by:** ____ (pending Joud)
+**Approved by:** Joud Bitar, 2026-12-23
